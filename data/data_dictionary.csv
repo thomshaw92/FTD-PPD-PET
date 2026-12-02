@@ -1,0 +1,38 @@
+column,description
+pid,Pseudonymous participant ID (P001...). Linkage key held locally in data/private only
+bvftd,"1 = bvFTD (reference standard), 0 = primary psychiatric disorder"
+gene,"Pathogenic variant in genetic bvFTD: C9orf72, GRN or MAPT"
+group,"Sporadic bvFTD / C9orf72 bvFTD / Other genetic bvFTD (GRN, MAPT) / PPD"
+certainty,definite (variant or histopathology) / probable (FTLD on serial structural imaging) / na
+pathology,"Histopathology in definite sporadic cases (TDP, FTLD-UNC)"
+psych_category,DSM-5 category of the psychiatric diagnosis (PPD only)
+referrer,Specialty of the referring physician
+referrer_suspected_bvftd,1 = referrer suspected or diagnosed bvFTD
+genetic_test,positive / negative / untested
+amyloid_negative,1 = negative amyloid or AD biomarkers
+longitudinal_imaging,1 = serial structural imaging >= 2 years
+goldman,"Goldman family history score (1 = strongest, 5 = none)"
+sex_male,1 = male
+education_years,Years of education
+age_scan,"Age at FDG-PET, years"
+age_onset,"Age at symptom onset, years"
+sx_duration_scan,"Symptom duration at scan, years (age_scan - age_onset)"
+ace3,Addenbrooke's Cognitive Examination III total /100
+mmse,Mini-Mental State Examination /30
+cog_to_pet_days,Days from FDG-PET to cognitive testing (negative = testing before scan)
+scan_year,Calendar year of the scan
+ibq_behaviour_count,Number of Rascovsky behavioural criteria endorsed on the Informant Behavioural Questionnaire
+report_available,1 = clinical radiology report available
+report_concludes_ftd,1 = report concluded frontotemporal dementia
+report_focal_ft_hypo,1 = report described focal frontotemporal hypometabolism
+report_software,Control-referenced package supporting the report
+manufacturer,Scanner manufacturer (GE / Siemens)
+scanner_model,Scanner model
+recon,Reconstruction
+voxel_mm,"In-plane voxel size, mm"
+slice_mm,"Slice thickness, mm"
+filter_fwhm_mm,"Post-reconstruction filter FWHM, mm"
+dose_mbq,"Injected activity, MBq"
+uptake_min,"Uptake time, min"
+bsl_mmol,"Blood glucose, mmol/L"
+registration_review_flag,1 = registration flagged for visual review

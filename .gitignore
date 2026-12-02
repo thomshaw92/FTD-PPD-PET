@@ -1,0 +1,13 @@
+data/*
+!data/README.md
+!data/data_dictionary.csv
+output/
+resources/*
+!resources/README.md
+*.xlsx
+*.nii
+*.nii.gz
+*.dcm
+__pycache__/
+.pytest_cache/
+.DS_Store
