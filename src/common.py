@@ -43,9 +43,9 @@ LABELS = {"ft_wholebrain": "ft/whole brain", "ft_restofbrain": "ft/rest of brain
 INTERNAL_KEYS = list(INTERNAL)
 EXTERNAL_KEYS = ["ft_hn", "ft_windex"]
 ALL_KEYS = INTERNAL_KEYS + EXTERNAL_KEYS
-CONTROL_KEYS = INTERNAL_KEYS  # HN is built from the patients and the w-index from the controls
-REPORT_KEYS = {"report_concludes_ftd": "Radiology report: FTD concluded",
-               "report_focal_ft_hypo": "Radiology report: focal frontotemporal hypometabolism"}
+CONTROL_KEYS = INTERNAL_KEYS  # HN and the w-index are both referenced to the controls, so not computed for them
+REPORT_KEYS = {"report_concludes_ftd": "Clinical report: FTD concluded",
+               "report_focal_ft_hypo": "Clinical report: focal frontotemporal hypometabolism"}
 
 GROUP_COLOURS = {"Sporadic bvFTD": "#c0392b", "C9orf72 bvFTD": "#e8913a", "PPD": "#2c6fad", "Controls": "#4d4d4d"}
 GROUP_SHORT = {"Sporadic bvFTD": "Spor.", "C9orf72 bvFTD": "C9", "PPD": "PPD", "Controls": "Ctrl"}
@@ -215,8 +215,8 @@ def cochran_q(correct):  # correct is (subjects, methods)
     X = np.asarray(correct, float)
     if (X.min(axis=1) == X.max(axis=1)).all():
         return 0.0, X.shape[1] - 1, 1.0
-    q, p, df = cochrans_q(X)
-    return float(q), int(df), float(p)
+    r = cochrans_q(X)  # by name: statsmodels 0.14 returns an object that does not unpack
+    return float(r.statistic), int(r.df), float(r.pvalue)
 
 
 def accuracy_pairwise(correct):

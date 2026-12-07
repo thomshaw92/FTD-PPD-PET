@@ -29,7 +29,7 @@ for row, (comparator, comp, keys) in enumerate((("PPD", ppd, ALL_KEYS), ("contro
             y = np.r_[np.ones(case[k].notna().sum()), np.zeros(comp[k].notna().sum())]
             fpr, tpr, _ = roc_curve(y, -np.r_[case[k].dropna(), comp[k].dropna()], drop_intermediate=False)  # low = disease
             ax.step(fpr, tpr, where="post", color=METRIC_COLOURS[k], lw=1.1)
-        if comparator == "PPD":  # the radiology report's single operating point
+        if comparator == "PPD":  # the clinical report's single operating point
             rep = pd.concat([case, ppd])
             rep = rep[rep.report_available == 1]
             pos = rep.report_concludes_ftd == 1
@@ -67,7 +67,7 @@ for row, (comparator, comp, keys) in enumerate((("PPD", ppd, ALL_KEYS), ("contro
 lax = fig.add_subplot(gs[2, :])
 lax.axis("off")
 h1 = [Line2D([], [], color=METRIC_COLOURS[k], lw=1.6, label=LABELS[k]) for k in ALL_KEYS]
-h1.append(Line2D([], [], marker="D", color="black", ls="", label="Radiology report"))
+h1.append(Line2D([], [], marker="D", color="black", ls="", label="Clinical report"))
 h2 = [Line2D([], [], color=GROUP_COLOURS[g], lw=1.6, label=g) for g in GROUP_COLOURS]
 h2.append(Line2D([], [], color="black", ls="--", label="Cut point"))
 lax.add_artist(lax.legend(handles=h1, loc="upper center", ncol=5, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 1.15)))

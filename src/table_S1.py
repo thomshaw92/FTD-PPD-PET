@@ -1,4 +1,4 @@
-"""Table S1, radiology report performance, scanner vendor by group and the cohort summary (clinical_summary.json)."""
+"""Table S1, clinical report performance, scanner vendor by group and the cohort summary (clinical_summary.json)."""
 import json
 
 import numpy as np
@@ -114,20 +114,22 @@ cohort = {
     "sx_duration_negative_pids": d.loc[d.sx_duration_scan < 0, "pid"].tolist(),
 }
 
-# Radiology reports
+# Clinical reports
 rep = []
 for name in ["All bvFTD", "Sporadic bvFTD", "C9orf72 bvFTD"]:
     sub = pd.concat([C[name], ppd])
     sub = sub[sub.report_available == 1]
+    sub = sub.assign(report_either=((sub.report_concludes_ftd == 1) | (sub.report_focal_ft_hypo == 1)).astype(int))
     for item, col in [("Report concludes FTD", "report_concludes_ftd"),
-                      ("Report describes focal frontotemporal hypometabolism", "report_focal_ft_hypo")]:
+                      ("Report describes focal frontotemporal hypometabolism", "report_focal_ft_hypo"),
+                      ("Report concludes FTD or describes focal frontotemporal hypometabolism", "report_either")]:
         s = classification_summary(sub.bvftd, sub[col] == 1)
         rep.append(dict(comparison=f"{name} vs PPD", readout=item, n_bvftd=int(sub.bvftd.sum()),
                         n_ppd=int((sub.bvftd == 0).sum()),
                         **{m: pct_ci(s[m], s[f"{m}_lo"], s[f"{m}_hi"]) for m in ("sens", "spec", "ppv", "npv", "acc")},
                         balanced_acc=f2((s["sens"] + s["spec"]) / 2)))
 rep = pd.DataFrame(rep)
-rep.to_csv(f"{OUT}/radiology_report_performance.csv", index=False)
+rep.to_csv(f"{OUT}/clinical_report_performance.csv", index=False)
 sp, c9 = spor.query("report_available == 1"), C["C9orf72 bvFTD"].query("report_available == 1")
 report = {"report_sensitivity_sporadic_vs_c9_fisher_p": stats.fisher_exact(
               [[int(sp.report_concludes_ftd.sum()), int((sp.report_concludes_ftd == 0).sum())],

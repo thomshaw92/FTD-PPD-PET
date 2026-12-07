@@ -3,7 +3,7 @@
 Analysis code for internally versus externally referenced FDG-PET quantification in behavioural
 variant frontotemporal dementia (bvFTD) and primary psychiatric disorders (PPD): clinical FDG-PET
 DICOMs to frontotemporal metrics, their diagnostic performance, and comparison with the clinical
-radiology reports.
+clinical reports.
 
 ## Layout
 
@@ -41,7 +41,7 @@ patient data.
 | `table_S3.csv`, `table_S4.csv`, `table_S5.csv` | Tables S3, S4 and S5 |
 | `table_S4_cochran_q.csv`, `table_S4_mcnemar.csv` | accuracy comparisons in mild disease |
 | `Fig1`, `Fig2`, `Fig3` | Figures 1 to 3 |
-| `radiology_report_performance.csv` | radiology report accuracy |
+| `clinical_report_performance.csv` | clinical report accuracy |
 | `correlations.csv`, `adjusted_models.csv`, `scanner.csv`, `scanner_vendor_by_group.csv` | associations, age- and sex-adjusted AUCs, scanner analyses |
 | `followup_scans.csv` | repeat imaging of misclassified PPD patients |
 | `misclassified_cases.csv` | patients misclassified by the internal ratios (Results) |

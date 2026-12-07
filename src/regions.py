@@ -1,4 +1,8 @@
-"""Regional means, reference values and histogram-normalisation factors: DATA/derived/regional_<cohort>.csv."""
+"""Regional means, reference values and histogram-normalisation factors: DATA/derived/regional_<cohort>.csv.
+
+Histogram normalisation uses a reference image built from the matched controls, so `regions.py patients` needs
+the warped control scans (DATA/warped/controls) to exist.
+"""
 import os
 import sys
 from glob import glob
@@ -82,15 +86,39 @@ def hist_mode(r, bins=512, sigma_bins=3.0):
     return 0.5 * (e[k] + e[k + 1])
 
 
-def hn_factors(X):  # Lopez-Gonzalez et al. 2020; X is scans x brain voxels
-    Xn = X / np.nanmean(X, axis=1, keepdims=True)
-    f = np.ones(len(X))
+def hn_reference(R):
+    """Reference image for histogram normalisation, built from the controls only (Lopez-Gonzalez et al. 2020).
+
+    R is controls x brain voxels. Each control is scaled to its whole-brain mean, the reference is their voxelwise
+    median, and the controls are then rescaled by the mode of their ratio to the reference and the median rebuilt,
+    HN_ITERATIONS times. No patient contributes to the reference, so frontotemporal hypometabolism in bvFTD cannot
+    enter it and no scan is part of its own reference.
+    """
+    f = np.nanmean(R, axis=1)
     for _ in range(HN_ITERATIONS):
-        ref = np.median(Xn, axis=0)
+        ref = np.median(R / f[:, None], axis=0)
         good = ref > 0
-        f = np.array([hist_mode(X[i, good] / ref[good]) for i in range(len(X))])
-        Xn = X / f[:, None]
-    return f
+        f = np.array([hist_mode(R[i, good] / ref[good]) for i in range(len(R))])
+    return np.median(R / f[:, None], axis=0)
+
+
+def hn_factors(X, ref):
+    """Scaling factor of each patient scan: the mode of its voxelwise ratio to the control reference."""
+    good = ref > 0
+    return np.array([hist_mode(X[i, good] / ref[good]) for i in range(len(X))])
+
+
+def control_files():
+    """Warped control scans for the matched controls in controls.csv that passed QC."""
+    from common import controls
+    files = {os.path.basename(f).replace(".nii.gz", ""): f for f in sorted(glob(f"{DATA}/warped/controls/*.nii.gz"))}
+    ids = set(controls().control_id)
+    qc_fail = f"{DERIVED}/qc_fail.csv"
+    failed = set(pd.read_csv(qc_fail).pid.astype(str)) if os.path.exists(qc_fail) else set()
+    missing = sorted(ids - set(files))
+    if missing:
+        raise SystemExit(f"histogram normalisation: no warped scan for controls {', '.join(missing)}")
+    return {c: files[c] for c in sorted(ids) if c not in failed}
 
 
 if __name__ == "__main__":
@@ -109,8 +137,12 @@ if __name__ == "__main__":
     imgs = {pid: load(f) for pid, f in files.items()}
     hn = None
     if cohort == "patients":
+        ctl = control_files()
+        R = np.stack([load(f)[refs["whole_brain"]] for f in ctl.values()]).astype(np.float32)
+        ref = hn_reference(R)
         X = np.stack([img[refs["whole_brain"]] for img in imgs.values()]).astype(np.float32)
-        hn = dict(zip(imgs, hn_factors(X)))
+        hn = dict(zip(imgs, hn_factors(X, ref)))
+        print(f"histogram normalisation: reference from {len(ctl)} controls")
     out = regional(imgs, parcels, ft, cereb, refs, hn)
     out.to_csv(f"{DERIVED}/regional_{cohort}.csv", index=False)
     print(f"{len(out)} scans; {len(parcels)} AAL3 parcels retained; {len(FT_REGIONS)} frontotemporal regions")
