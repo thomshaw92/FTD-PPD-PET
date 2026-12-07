@@ -2,7 +2,7 @@
 
 Analysis code for internally versus externally referenced FDG-PET quantification in behavioural
 variant frontotemporal dementia (bvFTD) and primary psychiatric disorders (PPD): clinical FDG-PET
-DICOMs to frontotemporal metrics, their diagnostic performance, and comparison with the clinical
+DICOMs to frontotemporal metrics, their diagnostic performance, and comparison with the
 clinical reports.
 
 ## Layout

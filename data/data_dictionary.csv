@@ -22,7 +22,7 @@ mmse,Mini-Mental State Examination /30
 cog_to_pet_days,Days from FDG-PET to cognitive testing (negative = testing before scan)
 scan_year,Calendar year of the scan
 ibq_behaviour_count,Number of Rascovsky behavioural criteria endorsed on the Informant Behavioural Questionnaire
-report_available,1 = clinical radiology report available
+report_available,1 = clinical report available
 report_concludes_ftd,1 = report concluded frontotemporal dementia
 report_focal_ft_hypo,1 = report described focal frontotemporal hypometabolism
 report_software,Control-referenced package supporting the report
